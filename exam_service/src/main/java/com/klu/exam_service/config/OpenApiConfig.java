@@ -18,7 +18,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .servers(List.of(
                         new Server()
-                                .url(gatewayBaseUrl + "/exam_service")
+                                .url(gatewayBaseUrl + "/exam-service")
                                 .description("API Gateway")
                 ));
     }

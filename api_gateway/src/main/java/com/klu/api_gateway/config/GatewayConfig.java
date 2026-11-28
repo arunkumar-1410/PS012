@@ -1,3 +1,4 @@
+
 package com.klu.api_gateway.config;
 
 import org.springframework.cloud.gateway.route.RouteLocator;
@@ -21,7 +22,7 @@ public class GatewayConfig {
 
                 // Exam Service
                 .route("exam-service", r -> r
-                        .path("/exam_service/**")
+                        .path("/exam-service/**")
                         .filters(f -> f.stripPrefix(1))
                         .uri("lb://EXAM-SERVICE"))
 

@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: fc285dae-994c-4f7f-81b0-ae57dbd7e714
+
+localResources:
+  specs:
+    - ../api-docs.json
+    - ../evaluation-openapi.json
+    - ../submission-openapi.json

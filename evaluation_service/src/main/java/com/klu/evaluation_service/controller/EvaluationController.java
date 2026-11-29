@@ -4,9 +4,13 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.OAuth2AuthenticatedPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import com.klu.evaluation_service.entity.Evaluation;
+import com.klu.evaluation_service.security.AuthenticatedUser;
 import com.klu.evaluation_service.service.EvaluationService;
 
 @RestController
@@ -20,6 +24,7 @@ public class EvaluationController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Evaluation> createEvaluation(
             @RequestBody Evaluation evaluation) {
 
@@ -30,23 +35,28 @@ public class EvaluationController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Evaluation>> getAllEvaluations() {
-
+    @PreAuthorize("hasRole('STUDENT')")
+    public ResponseEntity<List<Evaluation>> getAllEvaluations(
+            @AuthenticationPrincipal OAuth2AuthenticatedPrincipal principal) {
         return ResponseEntity.ok(
-                evaluationService.getAllEvaluations()
-        );
+                evaluationService.getEvaluationsFor(AuthenticatedUser.from(principal)));
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<Evaluation> getEvaluationById(
-            @PathVariable long id) {
+            @PathVariable long id,
+            @AuthenticationPrincipal OAuth2AuthenticatedPrincipal principal) {
 
         return ResponseEntity.ok(
-                evaluationService.getEvaluationById(id)
+                evaluationService.getEvaluationByIdFor(
+                        id,
+                        AuthenticatedUser.from(principal))
         );
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Evaluation> updateEvaluation(
             @PathVariable long id,
             @RequestBody Evaluation evaluation) {
@@ -57,6 +67,7 @@ public class EvaluationController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteEvaluation(
             @PathVariable long id) {
 

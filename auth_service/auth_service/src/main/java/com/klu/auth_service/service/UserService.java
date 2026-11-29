@@ -20,6 +20,14 @@ public class UserService {
     }
 
     public User registerUser(User user) {
+        return registerUser(user, "STUDENT");
+    }
+
+    public User registerTeacher(User user) {
+        return registerUser(user, "TEACHER");
+    }
+
+    private User registerUser(User user, String role) {
         if (user == null) {
             throw new IllegalArgumentException("User is required");
         }
@@ -36,8 +44,8 @@ public class UserService {
         }
 
         user.setEmail(normalizedEmail);
-    user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRole("STUDENT");
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRole(role);
         return userRepository.save(user);
     }
 

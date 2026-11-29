@@ -2,6 +2,9 @@ package com.klu.exam_service.entity;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +23,13 @@ public class Exam {
     private long durationMinutes;
     private boolean status;
     private long totalMarks;
+
+    @Column(name = "owner_id")
+    private Long ownerId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "lifecycle_state")
+    private ExamLifecycleState lifecycleState;
 
     public Exam() {
     }
@@ -78,5 +88,21 @@ public class Exam {
 
     public void setTotalMarks(long totalMarks) {
         this.totalMarks = totalMarks;
+    }
+
+    public Long getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(Long ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public ExamLifecycleState getLifecycleState() {
+        return lifecycleState;
+    }
+
+    public void setLifecycleState(ExamLifecycleState lifecycleState) {
+        this.lifecycleState = lifecycleState;
     }
 }

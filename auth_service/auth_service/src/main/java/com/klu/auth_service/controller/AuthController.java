@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import com.klu.auth_service.dto.AuthResponse;
 import com.klu.auth_service.dto.LoginRequest;
@@ -66,12 +68,27 @@ public class AuthController {
     }
 
     @GetMapping("/profile")
-    @PreAuthorize("hasAnyRole('STUDENT', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('STUDENT', 'TEACHER', 'ADMIN')")
     @Operation(
             summary = "Get the authenticated user's profile",
             security = @SecurityRequirement(name = "bearerAuth"))
     public ResponseEntity<UserResponse> profile(@AuthenticationPrincipal Jwt jwt) {
         User user = userService.findByEmail(jwt.getSubject());
         return ResponseEntity.ok(UserResponse.from(user));
+    }
+
+    @GetMapping("/introspect")
+    @PreAuthorize("hasAnyRole('STUDENT', 'TEACHER', 'ADMIN')")
+    public ResponseEntity<Map<String, Object>> introspect(@AuthenticationPrincipal Jwt jwt) {
+        Map<String, Object> claims = new LinkedHashMap<>();
+        claims.put("active", true);
+        claims.put("sub", jwt.getSubject());
+        claims.put("userId", jwt.getClaim("userId"));
+        claims.put("role", jwt.getClaim("role"));
+        claims.put("iss", jwt.getClaim("iss"));
+        claims.put("aud", jwt.getAudience());
+        claims.put("iat", jwt.getIssuedAt());
+        claims.put("exp", jwt.getExpiresAt());
+        return ResponseEntity.ok(claims);
     }
 }

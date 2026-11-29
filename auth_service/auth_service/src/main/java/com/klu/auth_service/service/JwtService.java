@@ -2,6 +2,7 @@ package com.klu.auth_service.service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -15,6 +16,9 @@ import com.klu.auth_service.entity.User;
 
 @Service
 public class JwtService {
+
+    private static final String ISSUER = "https://distributed-online-exam/auth";
+    private static final String AUDIENCE = "distributed-online-exam";
 
     private final JwtEncoder jwtEncoder;
     private final long expirationMilliseconds;
@@ -34,6 +38,8 @@ public class JwtService {
                 .subject(user.getEmail())
                 .claim("userId", user.getId())
                 .claim("role", user.getRole())
+                .issuer(ISSUER)
+                .audience(List.of(AUDIENCE))
                 .issuedAt(issuedAt)
                 .expiresAt(expiresAt)
                 .build();
